@@ -1,0 +1,16 @@
+.header {
+    text-align: center;
+    border-bottom: 1px solid black;
+}
+
+.header-title {
+    font-weight: bold;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.header-title:hover {
+    font-weight: bold;
+    color: black;
+    text-decoration: none;
+}

@@ -1,0 +1,80 @@
+.chart{
+    width: 850px;
+    height: 425px;
+}
+
+.chart-legend-title{
+    text-decoration: underline;
+    color: var(--primary-color);
+}
+
+.chart-legend-wind-speed{
+    width: 250px;
+    background-color: aliceblue;
+    margin-top: 120px;
+    margin-right: 50px;
+    padding: 20px 20px 20px 20px;
+    text-align: center;
+}
+
+.chart-legend-power{
+    width: 250px;
+    background-color: aliceblue;
+    margin-top: 120px;
+    margin-left: 50px;
+    padding: 20px 20px 20px 20px;
+    text-align: center;
+}
+
+.less-than-vmin-wind-speed{
+    color: rgb(155, 163, 199);
+    font-size: large;
+    font-weight: bold;
+}
+
+.between-vmin-and-vfull-wind-speed{
+    color: rgb(93, 193, 236);
+    font-size: large;
+    font-weight: bold;
+}
+
+.between-vfull-and-vmax-wind-speed{
+    color: rgb(0, 124, 177);
+    font-size: large;
+    font-weight: bold;
+}
+
+.more-than-vmax{
+    color: rgb(14, 53, 136);
+    font-size: large;
+    font-weight: bold;
+}
+
+.none-value-power{
+    color: rgb(80, 38, 8);
+    font-size: large;
+    font-weight: bold;
+}
+
+.between-none-and-installed-power{
+    color: rgb(234, 186, 121);
+    font-size: large;
+    font-weight: bold;
+}
+
+.value-of-installed-power{
+    color: rgb(209, 133, 19);
+    font-size: large;
+    font-weight: bold;
+}
+
+.shutting-down{
+    color: rgb(171, 85, 10);
+    font-size: large;
+    font-weight: bold;
+}
+
+.exportCSV{
+    margin-right: 18px;
+    color: var(--primary-color);
+}

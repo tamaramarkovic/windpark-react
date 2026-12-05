@@ -1,0 +1,25 @@
+.wind-turbine-form-wrapper{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.wind-turbine-form{
+    width: 25%;
+    text-align: center;
+    padding: 20px 20px 20px 20px;
+    background-color: aliceblue;
+}
+
+.wind-turbine-title{
+    margin-bottom: 80px;
+    color: var(--primary-color);
+}
+
+/*dodato*/
+.pick-place-map{
+    cursor: url('/wind-turbine.png'), auto !important;
+}

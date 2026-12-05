@@ -1,0 +1,61 @@
+.chart{
+    width: 850px;
+    height: 425px;
+}
+
+.chart-legend-title{
+    text-decoration: underline;
+    color: var(--primary-color);
+}
+
+.chart-legend-power{
+    width: 250px;
+    background-color: aliceblue;
+    margin-top: 120px;
+    margin-left: 50px;
+    text-align: center;
+}
+
+.chart-legend-price-profit{
+    width: 250px;
+    background-color: aliceblue;
+    margin-top: 120px;
+    margin-right: 50px;
+    text-align: center;
+}
+
+.price{
+    color: rgb(14, 121, 35);
+    font-weight: bold;
+    font-size: large;
+}
+
+.profit{
+    color: rgb(29, 90, 204);
+    font-weight: bold;
+    font-size: large;
+}
+
+.none-value-power{
+    color: rgb(46, 20, 0);
+    font-size: large;
+    font-weight: bold;
+}
+
+.between-none-and-installed-power{
+    color: rgb(234, 177, 98);
+    font-size: large;
+    font-weight: bold;
+}
+
+.value-of-installed-power{
+    color: rgb(242, 149, 9);
+    font-size: large;
+    font-weight: bold;
+}
+
+.shutting-down{
+    color: rgb(160, 75, 0);
+    font-size: large;
+    font-weight: bold;
+}

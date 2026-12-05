@@ -1,0 +1,222 @@
+"use client";
+
+import dynamic from 'next/dynamic';
+import 'chart.js/auto';
+import { useEffect, useMemo, useState } from 'react';
+import { dailyPowerAndPriceAndProfitReport } from '@/actions/windTurbine';
+import { redirect, useSearchParams } from 'next/navigation';
+import './page.css';
+
+export default function Chart(){
+    const [ loading, setLoading ] = useState(true);
+    const [ report, setReport ] = useState<any | null>(null);
+    const [ dateData, setDateData ] = useState<any | null>(null);
+    const [ chosenDate, setChosenDate ] = useState(new Date());
+
+    const searchParams = useSearchParams();
+
+    const turbineId = searchParams.get("turbineId");
+
+    if(!turbineId){
+        throw new Error('This turbine id does not exist.');
+    }
+
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+
+        if(token){
+            (async () => {
+                setReport(await dailyPowerAndPriceAndProfitReport(turbineId));
+            })()
+        }
+        else{
+            redirect("/user/login");
+        }
+    }, []);
+
+    useEffect(() => {
+        if (report) {
+            setData(chosenDate);
+            setLoading(false);
+        }
+    }, [report, chosenDate]);
+    
+    const Line = useMemo(() => dynamic(
+        () => import('react-chartjs-2').then(mod => mod.Line),
+        {
+            ssr: false,
+        }
+        ),[]);
+
+    const setData = function(date: Date){
+
+        if(!report){
+            throw new Error('This report does not exist.');
+        }
+
+        date.setHours(0, 0, 0, 0);
+        
+        const dateReport = report.dailyWindTurbineReportList.find((daily: any) => {
+            const dailyDate = new Date(daily.date);
+            dailyDate.setHours(0, 0, 0, 0);
+
+            if(dailyDate.getTime() == date.getTime()){
+                return true;
+            }
+
+            return false;
+        });
+
+        const data = {
+            labels: ['0','1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18',
+                        '19', '20', '21', '22', '23'],
+            datasets: [
+                {
+                    label: 'Power (MW)',
+                    data: dateReport.windTurbinePower,
+                    fill: false,
+                    borderColor: 'rgb(255, 0, 0)',
+                    segment: {
+                        borderColor: (ctx: any) => {
+                            if(ctx.p0.parsed.y == 0 && ctx.p1.parsed.y == 0){
+                                return "rgb(46, 20, 0)";
+                            }
+                            else if(ctx.p0.parsed.y >= 0 && ctx.p0.parsed.y < report.installedPower) {
+                                return "rgb(234, 177, 98)";
+                            }
+                            else if(ctx.p0.parsed.y == report.installedPower && ctx.p1.parsed.y == report.installedPower){
+                                return "rgb(171, 95, 28)";
+                            }
+                            else if(ctx.p0.parsed.y == report.installedPower && ctx.p1.parsed.y == 0){
+                                return "rgb(160, 75, 0)";
+                            }
+                            else if(ctx.p0.parsed.y == report.installedPower && ctx.p1.parsed.y > 0) {
+                                return "rgb(234, 177, 98)";
+                            }
+                        }
+                    }
+                },
+                {
+                    label: 'Price ($ / MWh)',
+                    data: dateReport.priceList,
+                    fill: false,
+                    borderColor: 'rgb(0, 255, 38)'
+                },
+                {
+                    label: 'Profit ($ / MWh)',
+                    data: dateReport.profitList,
+                    fill: false,
+                    borderColor: 'rgb(30, 0, 255)'
+                }
+            ],
+        };
+
+        setDateData(data);
+    }
+
+    const changeDate = function(change: number){
+        var changeDay = new Date(chosenDate.getTime());
+        changeDay.setDate(chosenDate.getDate() + change);
+
+        changeDay.setHours(0, 0, 0, 0);
+        const changeDayReport = report.dailyWindTurbineReportList.find((daily: any) => {
+            const dailyDate = new Date(daily.date);
+            dailyDate.setHours(0, 0, 0, 0);
+
+            if(dailyDate.getTime() == changeDay.getTime()){
+                return true;
+            }
+
+            return false;
+        });
+
+        if(changeDayReport){
+            setChosenDate(changeDay);
+        }
+    }
+
+    const exportToCSV = function(){
+        var exportDate = new Date(chosenDate.getTime());
+
+        exportDate.setHours(0, 0, 0, 0);
+        const exportDayReport = report.dailyWindTurbineReportList.find((daily: any) => {
+            const dailyDate = new Date(daily.date);
+            dailyDate.setHours(0, 0, 0, 0);
+
+            if(dailyDate.getTime() == exportDate.getTime()){
+                return true;
+            }
+
+            return false;
+        });
+
+        if(exportDayReport){
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Time(h/m/s),Power of turbine(kWh),Price($),Profit($)\r\n";
+
+            for(let i = 0; i < 24; i++){
+                var date = new Date(exportDayReport.date);
+                date.setHours(i, 0, 0, 0);
+
+                csvContent += `${date.toTimeString()},${exportDayReport.windTurbinePower[i]},${exportDayReport.priceList[i]},${exportDayReport.profitList[i]}\r\n`;
+            }
+
+            var link = document.createElement('a');
+            link.download = new Date(exportDayReport.date).toDateString() + 'PPP';
+            link.href = encodeURI(csvContent);
+            link.click();
+        }
+    }
+
+    if(!loading){
+        return (
+            <>
+                <div className='d-flex justify-content-between align-items-center'>
+                    <div className="chart-legend-power shadow-lg p-3">
+                        <h3 className="chart-legend-title mb-3">Power of turbine</h3>
+                            <div className="none-value-power">
+                                <p>turbine does not have power</p>
+                            </div>
+                            <div className="between-none-and-installed-power">
+                                <p>turbine is active, but not at full power</p>
+                            </div>
+                            <div className="value-of-installed-power">
+                                <p>turbine is at full power</p>
+                            </div>
+                            <div className="shutting-down">
+                                <p>turbine is shutting down</p>
+                            </div>      
+                            <h3 className="chart-legend-title">MWh</h3>     
+                    </div>
+                    <div className="container chart mt-5">
+                            <div className='d-flex justify-content-between align-items-center'>
+                                <button className='btn btn-outline-primary' onClick={() => changeDate(-1)}>Previous</button>
+                                <h2>{chosenDate.toDateString()}</h2>
+                                <button className='btn btn-outline-primary' onClick={() => changeDate(1)}>Next</button>
+                            </div>
+                        <div className="p-3 shadow-lg">
+                            <Line data={dateData} />
+                        </div>
+                        <div className="d-flex align-items-center justify-content-center mt-2">
+                            <h5 className="me-3">Here you can create CSV file with this data:</h5>
+                            <button className='btn btn-outline-primary shadow-lg' onClick={() => exportToCSV()}>CSV</button>
+                        </div>         
+                    </div>
+                    <div className="chart-legend-price-profit shadow-lg p-3">
+                        <h3 className="chart-legend-title mb-3">Price and profit</h3>
+                        <div className="price">
+                            <p>price in $ per MWh</p>   
+                        </div>
+                        <div className="profit">
+                            <p>profit in $ per MWh</p>
+                        </div>
+                    </div>
+                </div>
+            </>
+
+        );
+    }
+    else{
+        return (<></>);
+    }
+}

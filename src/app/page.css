@@ -1,0 +1,103 @@
+.button-page{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.button-up{
+    width: 80px;
+    height: 250px;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    background: linear-gradient(#dfdfdf 0%, #b5b5b5 100%);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    cursor: pointer;
+    padding-bottom: 55px;
+    color: var(--primary-color);
+}
+
+.button-up-text{
+    transform: rotate(90deg);
+    text-wrap: nowrap;
+    font-size: 22px;
+}
+
+.button-up-admin{
+    width: 80px;
+    height: 250px;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    background: linear-gradient(#dfdfdf 0%, #b5b5b5 100%);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    cursor: pointer;
+    padding-bottom: 55px;
+    color: #a82b2b;
+}
+
+.button-up-admin:hover{
+    background: linear-gradient(#d19696 0%, #a82b2b 100%);
+    color: lavender;
+}
+
+.button-up-text-admin{
+    transform: rotate(90deg);
+    text-wrap: nowrap;
+    font-size: 22px;
+}
+
+.button-left{
+    background: linear-gradient(#dfdfdf 0%, #b5b5b5 100%);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    width: 80px;
+    height: 250px;
+    rotate: -120deg;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    cursor: pointer;
+    padding-bottom: 55px;
+    color: #618263;
+}
+
+.button-left:hover{
+    background: #618263;
+    color: lavender;
+}
+
+.button-left-text{
+    transform: rotate(90deg);
+    text-wrap: nowrap;
+    font-size: 22px;
+}
+
+.button-right{
+    background: linear-gradient(#dfdfdf 0%, #b5b5b5 100%);
+    width: 80px;
+    height: 250px;
+    rotate: 120deg;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    cursor: pointer;
+    padding-bottom: 55px;
+    color: #3879c8;
+}
+
+.button-right:hover{
+    background: linear-gradient(#7f8fdd 0%, #3879c8 100%);
+    color: lavender;
+}
+
+.button-right-text{
+    transform: rotate(-90deg);
+    text-wrap: nowrap;
+    font-size: 22px;
+}

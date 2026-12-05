@@ -1,0 +1,20 @@
+.wind-settings-form-wrapper{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.wind-settings-form{
+    width: 25%;
+    text-align: center;
+    padding: 20px 20px 20px 20px;
+    background-color: aliceblue;
+}
+
+.wind-settings-title{
+    margin-bottom: 80px;
+    color: var(--primary-color);
+}
