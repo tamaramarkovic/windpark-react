@@ -53,8 +53,8 @@ export default function WindTurbines(){
             <div className="wind-turbines-wrapper">
                 <div className="wind-turbines-table shadow-lg">
                     <h2 className="wind-turbines-title mt-3">Here you can see all your wind turbines.</h2>
-                    <div className="table-scroll">
-                        <table className="table table-hover table-bordered">
+                    <div className="overflow-x-auto rounded-box border border-base-content/5 bg-base-100">
+                        <table className="table">
                             <thead>
                                 <tr>
                                     <th>Installed power</th>

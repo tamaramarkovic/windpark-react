@@ -26,7 +26,7 @@ export default function Home() {
               <div className="button-up-admin" onClick={() => redirect("/admin/users", RedirectType.push)}>
                 <h3 className="button-up-text-admin">Users</h3>
               </div>
-              <div className="d-flex justify-content-between align-items-center w-25">
+              <div className="buttons-left-right-wrapper">
                 <div className="button-left" onClick={() => redirect("/admin/windSettings", RedirectType.push)}>
                   <p className="button-left-text">Wind settings</p>
                 </div>
@@ -45,7 +45,7 @@ export default function Home() {
               <div className="button-up">
                 <h3 className="button-up-text" style={{cursor: "default"}}>Windpark</h3>
               </div>
-              <div className="d-flex justify-content-between align-items-center w-25">
+              <div className="buttons-left-right-wrapper">
                 <div className="button-left" onClick={() => redirect("/user/windTurbine", RedirectType.push)}>
                   <p className="button-left-text">Add wind turbine</p>
                 </div>

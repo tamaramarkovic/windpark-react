@@ -1,5 +1,6 @@
-@import 'bootstrap/dist/css/bootstrap.css';
 @import './variables.css';
+@import "tailwindcss";
+@plugin "daisyui";
 
 .content {
     height: 80vh;
