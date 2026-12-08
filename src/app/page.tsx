@@ -64,7 +64,7 @@ export default function Home() {
               <div className="button-up" style={{cursor: "default"}}>
                 <h3 className="button-up-text">Windpark</h3>
               </div>
-              <div className="d-flex justify-content-between align-items-center w-25">
+              <div className="buttons-left-right-wrapper">
                 <div className="button-left" onClick={() => redirect("/user/register", RedirectType.push)}>
                   <h3 className="button-left-text">Register</h3>
                 </div>

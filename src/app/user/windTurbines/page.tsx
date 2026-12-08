@@ -51,16 +51,16 @@ export default function WindTurbines(){
         return(
             <>
             <div className="wind-turbines-wrapper">
-                <div className="wind-turbines-table shadow-lg">
-                    <h2 className="wind-turbines-title mt-3">Here you can see all your wind turbines.</h2>
-                    <div className="overflow-x-auto rounded-box border border-base-content/5 bg-base-100">
+                <h2 className="wind-turbines-title mb-3">Here you can see all your wind turbines.</h2>
+                <div className="wind-turbines-table">
+                    <div className="overflow-x-auto table-scroll">
                         <table className="table">
                             <thead>
                                 <tr>
                                     <th>Installed power</th>
                                     <th>Position X</th>
                                     <th>Position Y</th>
-                                    <th></th>
+                                    <th>Graphs</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -70,9 +70,9 @@ export default function WindTurbines(){
                                         <td>{windTurbine.positionX}</td>
                                         <td>{windTurbine.positionY}</td>
                                         <td>
-                                            <div className='d-flex justify-content-between align-items-center'>
-                                                <button onClick={() => redirect(`/user/powerSpeedChart?turbineId=${windTurbine.id}`, RedirectType.push)} className="btn btn-outline-primary me-2">power-speed</button>
-                                                <button onClick={() => redirect(`/user/powerPriceProfitChart?turbineId=${windTurbine.id}`, RedirectType.push)} className="btn btn-outline-primary">power-price-profit</button>
+                                            <div className='table-buttons'>
+                                                <button onClick={() => redirect(`/user/powerSpeedChart?turbineId=${windTurbine.id}`, RedirectType.push)} className="btn btn-soft btn-warning">power-speed</button>
+                                                <button onClick={() => redirect(`/user/powerPriceProfitChart?turbineId=${windTurbine.id}`, RedirectType.push)} className="btn btn-soft btn-primary">power-price-profit</button>
                                             </div>
                                         </td>
                                     </tr>

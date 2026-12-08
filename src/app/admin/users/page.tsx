@@ -33,10 +33,10 @@ export default function Users(){
         return(
             <>
             <div className="users-wrapper">
-                <div className="users-table shadow-lg">
-                    <h2 className="users-title mt-3">Here you can see all users and block them.</h2>
-                    <div className="table-scroll">
-                        <table className="table table-hover table-bordered">
+                <h2 className="users-title mt-3">Here you can see all users and block them.</h2>
+                <div className="users-table">
+                    <div>
+                        <table className="table">
                             <thead>
                                 <tr>
                                     <th>Username</th>
@@ -53,7 +53,7 @@ export default function Users(){
                                                     <p>Is blocked.</p>
                                                 </>
                                                 :
-                                                <button onClick={() => blockUser(user.id)} className="btn btn-outline-danger">Block</button>
+                                                <button onClick={() => blockUser(user.id)} className="btn btn-soft btn-error">Block</button>
                                             }
                                         </td>
                                     </tr>

@@ -21,9 +21,11 @@ export default function Footer(){
     if(userRole){
         return (
             <>
-            <div className="footer">
-                <button className="btn btn-outline-danger mt-2" onClick={() => logout()}>Logout</button>
-            </div>
+            <footer className="footer sm:footer-horizontal footer-center bg-base-300 text-base-content p-4">
+                <aside>
+                    <button className="btn btn-active btn-error" type="button" onClick={() => logout()}>Logout</button>
+                </aside>
+            </footer>
             </>
         )
     }

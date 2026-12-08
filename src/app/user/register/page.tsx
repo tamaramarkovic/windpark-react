@@ -24,24 +24,30 @@ export default function Register(){
         return (
             <>
             <div className="register-form-wrapper">
+                <h2 className="register-title">Here you can register.</h2>
                 <form action={action} className="register-form shadow-lg">
-                    <h2 className="register-title">Here you can register.</h2>
                     <div className="mb-3">
-                        <label className="form-label">Username</label>
-                        <input id="username" name="username" className="form-control" type="text" placeholder="username"></input>
+                        <label className="input">
+                            <span className="label">Username</span>
+                            <input type="text" placeholder="username" id="username" name="username"></input>
+                        </label>
                     </div>
                     {state?.errors?.username && <p className="text-danger">{state.errors.username}</p>}
                     <div className="mb-3">
-                        <label className="form-label">Password</label>
-                        <input id="password" name="password" className="form-control" type="password" placeholder="password"></input>
+                        <label className="input">
+                            <span className="label">Password</span>
+                            <input type="password" placeholder="password" id="password" name="password"></input>
+                        </label>
                     </div>
                     {state?.errors?.password && <p className="text-danger">{state.errors.password}</p>}
                     <div className="mb-3">
-                        <label className="form-label">Confirm password</label>
-                        <input id="confirmPassword" name="confirmPassword" className="form-control" type="password" placeholder="confirm password"></input>
+                        <label className="input">
+                            <span className="label">Confirm password</span>
+                            <input id="confirmPassword" name="confirmPassword" type="password" placeholder="confirm password"></input>
+                        </label>
                     </div>
                     {state?.errors?.confirmPassword && <p className="text-danger">{state.errors.confirmPassword}</p>}
-                    <button className="btn btn-outline-success" type="submit">Register</button>
+                    <button className="btn btn-active btn-primary" type="submit">Register</button>
                 </form>
             </div>
             </>

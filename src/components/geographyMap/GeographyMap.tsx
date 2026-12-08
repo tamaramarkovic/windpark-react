@@ -6,6 +6,8 @@ import 'leaflet-defaulticon-compatibility/dist/leaflet-defaulticon-compatibility
 export default function GeographyMap(props: any){
     const { position, zoom, handleClick } = props
 
+    const apiKey = "36f9d760b650f5ded37c90f3d347e351";
+
     const MapEvents = () => {
         useMapEvents({
             click(e){
@@ -19,6 +21,11 @@ export default function GeographyMap(props: any){
         <>
         <MapContainer center={position} zoom={zoom} scrollWheelZoom={false} id="map">
             <TileLayer attribution='&copy; <a href="https://www.openstreetmap.rs/copyright">OpenStreetMap</a> contributors' url="https://tiles.openstreetmap.rs/lat/{z}/{x}/{y}.png"></TileLayer>
+            <TileLayer
+                attribution='&copy; <a href="https://openweathermap.org/">OpenWeatherMap</a>'
+                url={`http://maps.openweathermap.org/maps/2.0/weather/WND/{z}/{x}/{y}?appid=${apiKey}`}
+                opacity={1}
+            />
             <MapEvents></MapEvents>
         </MapContainer>
         </>

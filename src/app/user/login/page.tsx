@@ -24,20 +24,24 @@ export default function Login(){
         return(
             <>
             <div className="login-form-wrapper">
+                <h2 className="login-title">Here you can login.</h2>
                 <form action={action} className="login-form shadow-lg">
-                    <h2 className="login-title">Here you can login.</h2>
                     <div className="mb-3">
-                        <label className="form-label">Username</label>
-                        <input className="form-control" id="username" name="username" placeholder="username" type="text"></input>                  
+                        <label className="input">
+                            <span className="label">Username</span>
+                            <input type="text" placeholder="username" id="username" name="username"></input>
+                        </label>
                         {state?.errors?.username && <p className="text-danger">{state.errors.username}</p>}
                     </div>
                     <div className="mb-3">
-                        <label className="form-label">Password</label>
-                        <input className="form-control" id="password" name="password" placeholder="password" type="password"></input>
+                        <label className="input">
+                            <span className="label">Password</span>
+                            <input type="password" placeholder="username" id="password" name="password"></input>
+                        </label>
                         {state?.errors?.password && <p className="text-danger">{state.errors.password}</p>}
                         {state?.message && <p className="text-danger">{state.message}</p>}
                     </div>
-                    <button className="btn btn-outline-primary" type="submit">Login</button>
+                    <button className="btn btn-active btn-primary" type="submit">Login</button>
                 </form>
             </div>
             </>
