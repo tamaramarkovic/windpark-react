@@ -5,7 +5,13 @@ import './page.css';
 import { getAllWindTurbines, getAllWindTurbinesByUserId } from '@/actions/windTurbine';
 import { redirect, RedirectType } from 'next/navigation';
 import dynamic from 'next/dynamic';
+import { Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
+
+const markerIcon = L.icon({
+    iconUrl: '/wind-turbine.png',
+    popupAnchor: [16, 0]
+})
 
 export default function WindTurbines(){
 
@@ -47,42 +53,21 @@ export default function WindTurbines(){
         }
     ), [])
 
+    const markers = useMemo(() => windTurbines?.map((windTurbine: any) =>
+        <Marker position={[windTurbine.positionX, windTurbine.positionY]} icon={markerIcon} key={windTurbine.id}>
+            <Popup>
+                <div className='d-flex justify-content-between align-items-center'>
+                    <button onClick={() => redirect(`/user/powerSpeedChart?turbineId=${windTurbine.id}`, RedirectType.push)} className="btn btn-outline-primary me-2">power-speed</button>
+                    <button onClick={() => redirect(`/user/powerPriceProfitChart?turbineId=${windTurbine.id}`, RedirectType.push)} className="btn btn-outline-primary">power-price-profit</button>
+                </div>
+            </Popup>
+        </Marker>
+    ), [windTurbines])
+
     if(!loading){
         return(
-            <>
-            <div className="wind-turbines-wrapper">
-                <h2 className="wind-turbines-title mb-3">Here you can see all your wind turbines.</h2>
-                <div className="wind-turbines-table">
-                    <div className="overflow-x-auto table-scroll">
-                        <table className="table">
-                            <thead>
-                                <tr>
-                                    <th>Installed power</th>
-                                    <th>Position X</th>
-                                    <th>Position Y</th>
-                                    <th>Graphs</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                            { windTurbines.map((windTurbine: any) =>
-                                    <tr key={windTurbine.id}>
-                                        <td>{windTurbine.installedPower}</td>
-                                        <td>{windTurbine.positionX}</td>
-                                        <td>{windTurbine.positionY}</td>
-                                        <td>
-                                            <div className='table-buttons'>
-                                                <button onClick={() => redirect(`/user/powerSpeedChart?turbineId=${windTurbine.id}`, RedirectType.push)} className="btn btn-soft btn-warning">power-speed</button>
-                                                <button onClick={() => redirect(`/user/powerPriceProfitChart?turbineId=${windTurbine.id}`, RedirectType.push)} className="btn btn-soft btn-primary">power-price-profit</button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                )}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-            </>);
+            <Map position={[44, 21]} zoom={6.75} markers={markers}></Map>
+        );
     }
     else{
         return (<></>)

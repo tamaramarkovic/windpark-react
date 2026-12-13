@@ -1,10 +1,12 @@
+'use client'
+
 import { MapContainer, Marker, Popup, TileLayer, useMapEvent, useMapEvents } from "react-leaflet"
 import "leaflet/dist/leaflet.css"
 import "leaflet-defaulticon-compatibility"
 import 'leaflet-defaulticon-compatibility/dist/leaflet-defaulticon-compatibility.css'
 
 export default function GeographyMap(props: any){
-    const { position, zoom, handleClick } = props
+    const { position, zoom, handleClick, className, markers } = props
 
     const apiKey = "36f9d760b650f5ded37c90f3d347e351";
 
@@ -19,7 +21,7 @@ export default function GeographyMap(props: any){
 
     return (
         <>
-        <MapContainer center={position} zoom={zoom} scrollWheelZoom={false} id="map">
+        <MapContainer center={position} zoom={zoom} scrollWheelZoom={false} id="map" className={className}>
             <TileLayer attribution='&copy; <a href="https://www.openstreetmap.rs/copyright">OpenStreetMap</a> contributors' url="https://tiles.openstreetmap.rs/lat/{z}/{x}/{y}.png"></TileLayer>
             <TileLayer
                 attribution='&copy; <a href="https://openweathermap.org/">OpenWeatherMap</a>'
@@ -27,6 +29,7 @@ export default function GeographyMap(props: any){
                 opacity={1}
             />
             <MapEvents></MapEvents>
+            {markers}
         </MapContainer>
         </>
     );
