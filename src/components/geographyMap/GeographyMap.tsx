@@ -4,9 +4,17 @@ import { MapContainer, Marker, Popup, TileLayer, useMapEvent, useMapEvents } fro
 import "leaflet/dist/leaflet.css"
 import "leaflet-defaulticon-compatibility"
 import 'leaflet-defaulticon-compatibility/dist/leaflet-defaulticon-compatibility.css'
+import L from "leaflet"
+import { useMemo } from "react"
+import { redirect, RedirectType } from "next/navigation"
+
+const markerIcon = L.icon({
+    iconUrl: '/wind-turbine.png',
+    popupAnchor: [16, 0]
+})
 
 export default function GeographyMap(props: any){
-    const { position, zoom, handleClick, className, markers } = props
+    const { position, zoom, handleClick, className, windTurbines } = props
 
     const apiKey = "36f9d760b650f5ded37c90f3d347e351";
 
@@ -18,6 +26,17 @@ export default function GeographyMap(props: any){
         });
         return false;
     }
+
+    const markers = useMemo(() => windTurbines?.map((windTurbine: any) =>
+        <Marker position={[windTurbine.positionX, windTurbine.positionY]} icon={markerIcon} key={windTurbine.id}>
+            <Popup>
+                <div className='d-flex justify-content-between align-items-center'>
+                    <button onClick={() => redirect(`/user/powerSpeedChart?turbineId=${windTurbine.id}`, RedirectType.push)} className="btn btn-outline-primary me-2">power-speed</button>
+                    <button onClick={() => redirect(`/user/powerPriceProfitChart?turbineId=${windTurbine.id}`, RedirectType.push)} className="btn btn-outline-primary">power-price-profit</button>
+                </div>
+            </Popup>
+        </Marker>
+    ), [windTurbines])
 
     return (
         <>

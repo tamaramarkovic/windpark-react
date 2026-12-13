@@ -5,13 +5,13 @@ import './page.css';
 import { getAllWindTurbines, getAllWindTurbinesByUserId } from '@/actions/windTurbine';
 import { redirect, RedirectType } from 'next/navigation';
 import dynamic from 'next/dynamic';
-import { Marker, Popup } from 'react-leaflet';
-import L from 'leaflet';
 
-const markerIcon = L.icon({
-    iconUrl: '/wind-turbine.png',
-    popupAnchor: [16, 0]
-})
+const Map = dynamic(
+    () => import('../../../components/geographyMap/GeographyMap'),
+    {
+        ssr: false
+    }
+)
 
 export default function WindTurbines(){
 
@@ -46,27 +46,9 @@ export default function WindTurbines(){
         }
     }, [])
 
-    const Map = useMemo(() => dynamic(
-        () => import('../../../components/geographyMap/GeographyMap'),
-        {
-            ssr: false
-        }
-    ), [])
-
-    const markers = useMemo(() => windTurbines?.map((windTurbine: any) =>
-        <Marker position={[windTurbine.positionX, windTurbine.positionY]} icon={markerIcon} key={windTurbine.id}>
-            <Popup>
-                <div className='d-flex justify-content-between align-items-center'>
-                    <button onClick={() => redirect(`/user/powerSpeedChart?turbineId=${windTurbine.id}`, RedirectType.push)} className="btn btn-outline-primary me-2">power-speed</button>
-                    <button onClick={() => redirect(`/user/powerPriceProfitChart?turbineId=${windTurbine.id}`, RedirectType.push)} className="btn btn-outline-primary">power-price-profit</button>
-                </div>
-            </Popup>
-        </Marker>
-    ), [windTurbines])
-
     if(!loading){
         return(
-            <Map position={[44, 21]} zoom={6.75} markers={markers}></Map>
+            <Map position={[44, 21]} zoom={6.75} windTurbines={windTurbines}></Map>
         );
     }
     else{
