@@ -54,20 +54,22 @@ export default function WindTurbine(){
                     </>
                     :
                     <>
+                    <h2 className="wind-turbine-title">Here you can set installed power from turbine, then place turbine in map.</h2>
                     <form className="wind-turbine-form shadow-lg">
-                        <h2 className="wind-turbine-title">Here you can set installed power from turbine, then place turbine in map.</h2>
                         <div className="mb-3">
-                            <label className="form-label">Installed power - MW</label>
-                            <input id="installedPower" name="installedPower" min={1} className="form-control"
-                                    type="number" value={installedPower}
+                            <label className="input">
+                                <span className="label">Installed power - MW</span>
+                                <input type="number" placeholder="username" id="installedPower" name="installedPower" min={1}
+                                value={installedPower}
                                     onChange={(e) => {
                                         if(!isNaN(+e.target.value)){
                                             setInstalledPower(parseInt(e.target.value))
                                         }
-                                    }}>
-                            </input>
+                                    }}
+                                ></input>
+                            </label>
                         </div>
-                        <button onClick={() => PickPlace()} className="btn btn-outline-success" type="button">Pick place</button>
+                        <button onClick={() => PickPlace()} className="btn btn-active btn-primary" type="button">Pick place</button>
                     
                     </form>
                     </>

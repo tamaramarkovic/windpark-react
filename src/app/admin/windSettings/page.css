@@ -17,4 +17,6 @@
 .wind-settings-title{
     margin-bottom: 80px;
     color: var(--primary-color);
+    font-size: 27px;
+    font-style: italic;
 }

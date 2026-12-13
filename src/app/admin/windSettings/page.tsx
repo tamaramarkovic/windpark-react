@@ -38,39 +38,49 @@ export default function WindSettings(){
         return(
             <>
             <div className="wind-settings-form-wrapper">
+                    <h2 className="wind-settings-title">Here you can update wind speed.</h2>
                     <form action={action} className="wind-settings-form shadow-lg">
-                        <h2 className="wind-settings-title">Here you can update wind speed.</h2>
                         <div className="mb-3">
-                            <label className="form-label">Min speed - m/s</label>
-                            <input id="min" name="min" className="form-control" min={1} max={100} type="number"
+                            <label className="input">
+                                <span className="label">Min speed - m/s</span>
+                                <input type="number" placeholder="username" id="min" name="min" min={2} max={100}
                                     required value={windSpeeds?.min} onChange={(e) => {setWindSpeeds({
                                         min: e.target.value,
                                         full: windSpeeds.full,
                                         max: windSpeeds.max
-                                    })}}></input>
+                                    })}}>
+                                </input>
+                            </label>
                         </div>
                         {state?.errors?.min && <p className="text-danger">{state.errors.min}</p>}
                         <div className="mb-3">
-                            <label className="form-label">Full speed - m/s</label>
-                            <input id="full" name="full" className="form-control" min={1} max={100} type="number"
-                                    required value={windSpeeds?.full} onChange={(e) => {setWindSpeeds({
-                                        min: windSpeeds.min,
-                                        full: e.target.value,
-                                        max: windSpeeds.max
-                                    })}}></input>
+                            <label className="input">
+                            <span className="label">Full speed - m/s</span>
+                                <input id="full" name="full" min={5} max={100} type="number"
+                                        required value={windSpeeds?.full} onChange={(e) => {setWindSpeeds({
+                                            min: windSpeeds.min,
+                                            full: e.target.value,
+                                            max: windSpeeds.max
+                                        })}}>
+                                </input>
+                            </label>
                         </div>
                         {state?.errors?.full && <p className="text-danger">{state.errors.full}</p>}
                         <div className="mb-3">
-                            <label className="form-label">Max speed - m/s</label>
-                            <input id="max" name="max" className="form-control" min={1} max={100} type="number"
-                                    required value={windSpeeds?.max} onChange={(e) => {setWindSpeeds({
-                                        min: windSpeeds.min,
-                                        full: windSpeeds.full,
-                                        max: e.target.value
-                                    })}}></input>
+                            <label className="input">
+                            <span className="label">Max speed - m/s</span>
+                                <input id="max" name="max" className="form-control" min={10} max={100} type="number"
+                                        required value={windSpeeds?.max} onChange={(e) => {setWindSpeeds({
+                                            min: windSpeeds.min,
+                                            full: windSpeeds.full,
+                                            max: e.target.value
+                                        })}}>
+
+                                </input>
+                            </label>
                         </div>
                         {state?.errors?.max && <p className="text-danger">{state.errors.max}</p>}
-                        <button className="btn btn-outline-success" type="submit">Update</button>
+                        <button className="btn btn-active btn-primary" type="submit">Update</button>
                     </form>
                 </div>
             </>

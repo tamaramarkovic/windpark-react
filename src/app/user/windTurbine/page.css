@@ -17,9 +17,10 @@
 .wind-turbine-title{
     margin-bottom: 80px;
     color: var(--primary-color);
+    font-size: 27px;
+    font-style: italic;
 }
 
-/*dodato*/
 .pick-place-map{
     cursor: url('/wind-turbine.png'), auto !important;
 }

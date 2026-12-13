@@ -188,9 +188,9 @@ export default function Chart(){
     if(!loading){
         return (
             <>
-            <div className='d-flex justify-content-between align-items-center'>
-                <div className="chart-legend-power shadow-lg">
-                    <h3 className="chart-legend-title mb-3">Power of turbine</h3>
+            <div className='flex w-full'>
+                <div className="chart-legend-power card bg-base rounded-box grid grow place-items-center">
+                    <h3 className="chart-legend-title">POWER OF TURBINE</h3>
                         <div className="none-value-power">
                             <p>turbine does not have power</p>
                         </div>
@@ -205,22 +205,22 @@ export default function Chart(){
                         </div>
                         <h3 className="chart-legend-title">MWh</h3>           
                 </div>
-                <div className="container chart mt-5">
-                        <div className='d-flex justify-content-between align-items-center'>
-                            <button className='btn btn-outline-primary' onClick={() => changeDate(-1)}>Previous</button>
+                <div className="chart card bg-base rounded-box grid grow place-items-center">
+                        <div className='flex items-center justify-center gap-4 mt-5'>
+                            <button className='btn btn-soft btn-warning' onClick={() => changeDate(-1)}>Previous</button>
                             <h2>{chosenDate.toDateString()}</h2>
-                            <button className='btn btn-outline-primary' onClick={() => changeDate(1)}>Next</button>
+                            <button className='btn btn-soft btn-primary' onClick={() => changeDate(1)}>Next</button>
                         </div>
-                    <div className="p-3 shadow-lg">
+                    <div className="div-size">
                         <Line data={dateData} />
                     </div>
-                    <div className="d-flex align-items-center justify-content-center mt-3">
-                        <h5 className="exportCSV">Here you can create CSV file with this data:</h5>
-                        <button className='btn btn-outline-primary shadow-lg' onClick={() => exportToCSV()}>CSV</button>
+                    <div className="flex items-center justify-center gap-4">
+                        <button className='btn btn-active btn-primary' onClick={() => exportToCSV()}>CSV</button>
+                        <p>Here you can create CSV file with this data</p>
                     </div>         
                 </div>
-                <div className="chart-legend-wind-speed shadow-lg">
-                    <h3 className="chart-legend-title mb-3">Wind speed</h3>
+                <div className="chart-legend-wind-speed card bg-base rounded-box grid grow place-items-center">
+                    <h3 className="chart-legend-title">WIND SPEED</h3>
                     <div className="less-than-vmin-wind-speed">
                         <p>less than { report.minSpeed }</p>
                     </div>

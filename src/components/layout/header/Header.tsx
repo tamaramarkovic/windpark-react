@@ -6,11 +6,11 @@ export default function Header(){
     
     return (
         <>
-        <div className="header d-flex justify-content-between p-3">
-            <a className="header-title" href="/">
-                <h2>WINDPARK</h2>
-            </a>
-        </div>
+        <header className="footer sm:footer-horizontal footer-center bg-base-300 text-base-content p-4">
+            <aside>
+                <a className="header-title" href="/">WINDPARK</a>
+            </aside>
+        </header>
         </>
     )
 }
