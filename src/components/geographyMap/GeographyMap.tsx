@@ -7,6 +7,7 @@ import 'leaflet-defaulticon-compatibility/dist/leaflet-defaulticon-compatibility
 import L from "leaflet"
 import { useMemo } from "react"
 import { redirect, RedirectType } from "next/navigation"
+import { VelocityWindLayer } from "./VelocityWindLayer"
 
 const markerIcon = L.icon({
     iconUrl: '/wind-turbine.png',
@@ -41,12 +42,8 @@ export default function GeographyMap(props: any){
     return (
         <>
         <MapContainer center={position} zoom={zoom} scrollWheelZoom={false} id="map" className={className}>
-            <TileLayer attribution='&copy; <a href="https://www.openstreetmap.rs/copyright">OpenStreetMap</a> contributors' url="https://tiles.openstreetmap.rs/lat/{z}/{x}/{y}.png"></TileLayer>
-            <TileLayer
-                attribution='&copy; <a href="https://openweathermap.org/">OpenWeatherMap</a>'
-                url={`http://maps.openweathermap.org/maps/2.0/weather/WND/{z}/{x}/{y}?appid=${apiKey}`}
-                opacity={1}
-            />
+            <TileLayer url="https://tiles.openstreetmap.rs/lat/{z}/{x}/{y}.png" className="dark-map-tiles"></TileLayer>
+            <VelocityWindLayer seed={Math.floor(new Date().getTime() / 3_600_000)} />
             <MapEvents></MapEvents>
             {markers}
         </MapContainer>
