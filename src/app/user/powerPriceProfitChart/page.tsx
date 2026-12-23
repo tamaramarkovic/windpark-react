@@ -7,7 +7,27 @@ import { dailyPowerAndPriceAndProfitReport } from '@/actions/windTurbine';
 import { redirect, useSearchParams } from 'next/navigation';
 import './page.css';
 
-export default function Chart(){
+import { Chart } from 'chart.js';
+import zoomPlugin from 'chartjs-plugin-zoom';
+
+Chart.register(zoomPlugin);
+
+const options = {
+    plugins: {
+        zoom: {
+            zoom: {
+                wheel: {
+                    enabled: true,
+                },
+                pinch: {
+                    enabled: true
+                },
+            }
+        }
+    }
+}
+
+export default function ChartPP(){
     const [ loading, setLoading ] = useState(true);
     const [ report, setReport ] = useState<any | null>(null);
     const [ dateData, setDateData ] = useState<any | null>(null);
@@ -195,7 +215,7 @@ export default function Chart(){
                                 <button className='btn btn-soft btn-primary' onClick={() => changeDate(1)}>Next</button>
                             </div>
                         <div className="div-size">
-                            <Line data={dateData} />
+                            <Line data={dateData} options={options} />
                         </div>
                         <div className="flex items-center justify-center gap-4">
                             <button className='btn btn-active btn-primary' onClick={() => exportToCSV()}>CSV</button>
