@@ -9,6 +9,7 @@ import './page.css';
 
 import { Chart } from 'chart.js';
 import zoomPlugin from 'chartjs-plugin-zoom';
+import { useProtectedFetch } from '@/middleware/useProtectedFetch';
 
 Chart.register(zoomPlugin);
 
@@ -28,7 +29,6 @@ const options = {
 }
 
 export default function ChartPP(){
-    const [ loading, setLoading ] = useState(true);
     const [ report, setReport ] = useState<any | null>(null);
     const [ dateData, setDateData ] = useState<any | null>(null);
     const [ chosenDate, setChosenDate ] = useState(new Date());
@@ -41,23 +41,15 @@ export default function ChartPP(){
         throw new Error('This turbine id does not exist.');
     }
 
-    useEffect(() => {
-        const token = localStorage.getItem("token");
+    const { data } = useProtectedFetch(() => dailyPowerAndPriceAndProfitReport(turbineId), "User");
 
-        if(token){
-            (async () => {
-                setReport(await dailyPowerAndPriceAndProfitReport(turbineId));
-            })()
-        }
-        else{
-            redirect("/user/login");
-        }
-    }, []);
+    useEffect(() => {
+        if (data) setReport(data);
+    }, [data]);
 
     useEffect(() => {
         if (report) {
             setData(chosenDate);
-            setLoading(false);
         }
     }, [report, chosenDate]);
     
@@ -188,55 +180,50 @@ export default function ChartPP(){
         }
     }
 
-    if(!loading){
-        return (
-            <>
-                <div className='flex w-full'>
-                    <div className="chart-legend-power card bg-base rounded-box grid grow place-items-center">
-                        <h3 className="chart-legend-title">POWER OF TURBINE</h3>
-                            <div className="none-value-power">
-                                <p>turbine does not have power</p>
-                            </div>
-                            <div className="between-none-and-installed-power">
-                                <p>turbine is active, but not at full power</p>
-                            </div>
-                            <div className="value-of-installed-power">
-                                <p>turbine is at full power</p>
-                            </div>
-                            <div className="shutting-down">
-                                <p>turbine is shutting down</p>
-                            </div>      
-                            <h3 className="chart-legend-title">MWh</h3>     
+    return (
+        <>
+            <div className='flex w-full'>
+                <div className="chart-legend-power card bg-base rounded-box grid grow place-items-center">
+                    <h3 className="chart-legend-title">POWER OF TURBINE</h3>
+                        <div className="none-value-power">
+                            <p>turbine does not have power</p>
+                        </div>
+                        <div className="between-none-and-installed-power">
+                            <p>turbine is active, but not at full power</p>
+                        </div>
+                        <div className="value-of-installed-power">
+                            <p>turbine is at full power</p>
+                        </div>
+                        <div className="shutting-down">
+                            <p>turbine is shutting down</p>
+                        </div>      
+                        <h3 className="chart-legend-title">MWh</h3>     
+                </div>
+                <div className="chart card bg-base rounded-box grid grow place-items-center">
+                        <div className='flex items-center justify-center gap-4 mt-5'>
+                            <button className='btn btn-soft btn-warning' onClick={() => changeDate(-1)}>Previous</button>
+                            <h1>{chosenDate.toDateString()}</h1>
+                            <button className='btn btn-soft btn-primary' onClick={() => changeDate(1)}>Next</button>
+                        </div>
+                    <div className="div-size">
+                        <Line data={dateData} options={options} />
                     </div>
-                    <div className="chart card bg-base rounded-box grid grow place-items-center">
-                            <div className='flex items-center justify-center gap-4 mt-5'>
-                                <button className='btn btn-soft btn-warning' onClick={() => changeDate(-1)}>Previous</button>
-                                <h1>{chosenDate.toDateString()}</h1>
-                                <button className='btn btn-soft btn-primary' onClick={() => changeDate(1)}>Next</button>
-                            </div>
-                        <div className="div-size">
-                            <Line data={dateData} options={options} />
-                        </div>
-                        <div className="flex items-center justify-center gap-4">
-                            <button className='btn btn-active btn-primary' onClick={() => exportToCSV()}>CSV</button>
-                            <p>Here you can create CSV file with this data</p>
-                        </div>         
+                    <div className="flex items-center justify-center gap-4">
+                        <button className='btn btn-active btn-primary' onClick={() => exportToCSV()}>CSV</button>
+                        <p>Here you can create CSV file with this data</p>
+                    </div>         
+                </div>
+                <div className="chart-legend-price-profit card bg-base rounded-box grid grow place-items-center">
+                    <h3 className="chart-legend-title">PRICE AND PROFIT</h3>
+                    <div className="price">
+                        <p>price in $ per MWh</p>   
                     </div>
-                    <div className="chart-legend-price-profit card bg-base rounded-box grid grow place-items-center">
-                        <h3 className="chart-legend-title">PRICE AND PROFIT</h3>
-                        <div className="price">
-                            <p>price in $ per MWh</p>   
-                        </div>
-                        <div className="profit">
-                            <p>profit in $ per MWh</p>
-                        </div>
+                    <div className="profit">
+                        <p>profit in $ per MWh</p>
                     </div>
                 </div>
-            </>
+            </div>
+        </>
 
-        );
-    }
-    else{
-        return (<></>);
-    }
+    );
 }

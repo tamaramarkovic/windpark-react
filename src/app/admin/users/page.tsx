@@ -1,9 +1,8 @@
 'use client';
 
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo, useActionState } from 'react';
 import './page.css';
-import { blockUser, getAllUsers } from '@/actions/user';
-import { redirect } from 'next/navigation';
+import { blockUser, getAllUsers, User } from '@/actions/user';
 import {
     useReactTable,
     getCoreRowModel,
@@ -14,39 +13,19 @@ import {
     createColumnHelper,
     SortingState
 } from '@tanstack/react-table';
-
-type User = {
-    id: string;
-    userName: string;
-    isBlocked: boolean;
-};
+import { useProtectedFetch } from '@/middleware/useProtectedFetch';
 
 const columnHelper = createColumnHelper<User>();
 
 export default function Users() {
     const [users, setUsers] = useState<User[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [userRole, setUserRole] = useState<string | null>(null);
+    const { data } = useProtectedFetch(getAllUsers, "Admin");
     const [sorting, setSorting] = useState<SortingState>([]);
     const [globalFilter, setGlobalFilter] = useState('');
 
     useEffect(() => {
-        const userAddition = localStorage.getItem('userAddition');
-
-        if (userAddition) {
-            const userAdditionParse = JSON.parse(userAddition);
-            const role = userAdditionParse.role;
-            setUserRole(role);
-        } else {
-            redirect('/user/login');
-        }
-
-        (async () => {
-            const fetchedUsers = await getAllUsers();
-            setUsers(fetchedUsers || []);
-            setLoading(false);
-        })();
-    }, []);
+        if (data) setUsers(data);
+    }, [data]);
 
     const handleBlockUser = async (userId: string) => {
         await blockUser(userId);
@@ -103,14 +82,6 @@ export default function Users() {
             },
         },
     });
-
-    if (loading) {
-        return <p>Loading users...</p>;
-    }
-
-    if (userRole !== 'Admin') {
-        return <p>You do not have permission to view this page.</p>;
-    }
 
     return (
         <div className="users-wrapper">

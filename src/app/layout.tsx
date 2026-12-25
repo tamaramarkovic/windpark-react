@@ -1,6 +1,7 @@
 import Footer from "@/components/layout/footer/Footer"
 import Header from "@/components/layout/header/Header"
 import './globals.css';
+import { AuthProvider } from "@/middleware/AuthContext";
 
 // @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
 // Remove this opt-out after verifying the segment passes validation without it.
@@ -22,7 +23,9 @@ export default function RootLayout({
       <body>
         <Header></Header>
         <div className="content">
-          {children}
+          <AuthProvider>
+            {children}
+          </AuthProvider>
         </div>
         <Footer></Footer>
       </body>
