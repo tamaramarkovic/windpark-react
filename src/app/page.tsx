@@ -65,10 +65,10 @@ export default function Home() {
                 <h3 className="button-up-text">Windpark</h3>
               </div>
               <div className="buttons-left-right-wrapper">
-                <div className="button-left" onClick={() => redirect("/user/register", RedirectType.push)}>
+                <div className="button-left" onClick={() => redirect("/auth/register", RedirectType.push)}>
                   <h3 className="button-left-text">Register</h3>
                 </div>
-                <div className="button-right" onClick={() => redirect("/user/login", RedirectType.push)}>
+                <div className="button-right" onClick={() => redirect("/auth/login", RedirectType.push)}>
                   <h3 className="button-right-text">Login</h3>
                 </div>
               </div>

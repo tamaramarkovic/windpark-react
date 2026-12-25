@@ -87,7 +87,7 @@ export async function register(formError: RegisterError, formData: FormData) {
 
     if(response.ok){
         alert('You are registered. You will be redirected to Login page.');
-        redirect("/user/login");
+        redirect("/auth/login");
     }
     else{
         const responseText = await response.text();

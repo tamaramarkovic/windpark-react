@@ -1,4 +1,10 @@
-export async function getAllUsers() {
+export type User = {
+    id: string;
+    userName: string;
+    isBlocked: boolean;
+};
+
+export async function getAllUsers() : Promise<User[]> {
 
     const token = localStorage.getItem("token");
 

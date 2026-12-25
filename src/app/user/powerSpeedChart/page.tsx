@@ -4,11 +4,12 @@ import dynamic from 'next/dynamic';
 import 'chart.js/auto';
 import { useEffect, useMemo, useState } from 'react';
 import { dailyPowerAndSpeedReport } from '@/actions/windTurbine';
-import { redirect, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import './page.css';
 
 import { Chart } from 'chart.js';
 import zoomPlugin from 'chartjs-plugin-zoom';
+import { useProtectedFetch } from '@/middleware/useProtectedFetch';
 
 Chart.register(zoomPlugin);
 
@@ -28,7 +29,6 @@ const options = {
 }
 
 export default function ChartPS(){
-    const [ loading, setLoading ] = useState(true);
     const [ report, setReport ] = useState<any | null>(null);
     const [ dateData, setDateData ] = useState<any | null>(null);
     const [ chosenDate, setChosenDate ] = useState(new Date());
@@ -41,23 +41,15 @@ export default function ChartPS(){
         throw new Error('This turbine id does not exist.');
     }
 
-    useEffect(() => {
-        const token = localStorage.getItem("token");
+    const { data } = useProtectedFetch(() => dailyPowerAndSpeedReport(turbineId), "User");
 
-        if(token){
-            (async () => {
-                setReport(await dailyPowerAndSpeedReport(turbineId));
-            })()
-        }
-        else{
-            redirect("/user/login");
-        }
-    }, []);
+    useEffect(() => {
+        if (data) setReport(data);
+    }, [data]);
 
     useEffect(() => {
         if (report) {
             setData(chosenDate);
-            setLoading(false);
         }
     }, [report, chosenDate]);
     
@@ -205,61 +197,56 @@ export default function ChartPS(){
         }
     }
 
-    if(!loading){
-        return (
-            <>
-            <div className='flex w-full'>
-                <div className="chart-legend-power card bg-base rounded-box grid grow place-items-center">
-                    <h3 className="chart-legend-title">POWER OF TURBINE</h3>
-                        <div className="none-value-power">
-                            <p>turbine does not have power</p>
-                        </div>
-                        <div className="between-none-and-installed-power">
-                            <p>turbine is active, but not at full power</p>
-                        </div>
-                        <div className="value-of-installed-power">
-                            <p>turbine is at full power</p>
-                        </div>
-                        <div className="shutting-down">
-                            <p>turbine is shutting down</p>
-                        </div>
-                        <h3 className="chart-legend-title">MWh</h3>           
-                </div>
-                <div className="chart card bg-base rounded-box grid grow place-items-center">
-                        <div className='flex items-center justify-center gap-4 mt-5'>
-                            <button className='btn btn-soft btn-warning' onClick={() => changeDate(-1)}>Previous</button>
-                            <h2>{chosenDate.toDateString()}</h2>
-                            <button className='btn btn-soft btn-primary' onClick={() => changeDate(1)}>Next</button>
-                        </div>
-                    <div className="div-size">
-                        <Line data={dateData} options={options} />
+    return (
+        <>
+        <div className='flex w-full'>
+            <div className="chart-legend-power card bg-base rounded-box grid grow place-items-center">
+                <h3 className="chart-legend-title">POWER OF TURBINE</h3>
+                    <div className="none-value-power">
+                        <p>turbine does not have power</p>
                     </div>
-                    <div className="flex items-center justify-center gap-4">
-                        <button className='btn btn-active btn-primary' onClick={() => exportToCSV()}>CSV</button>
-                        <p>Here you can create CSV file with this data</p>
-                    </div>         
-                </div>
-                <div className="chart-legend-wind-speed card bg-base rounded-box grid grow place-items-center">
-                    <h3 className="chart-legend-title">WIND SPEED</h3>
-                    <div className="less-than-vmin-wind-speed">
-                        <p>less than { report.minSpeed }</p>
+                    <div className="between-none-and-installed-power">
+                        <p>turbine is active, but not at full power</p>
                     </div>
-                    <div className="between-vmin-and-vfull-wind-speed">
-                        <p>between { report.minSpeed } and { report.fullSpeed }</p>
+                    <div className="value-of-installed-power">
+                        <p>turbine is at full power</p>
                     </div>
-                    <div className="between-vfull-and-vmax-wind-speed">
-                        <p>between { report.fullSpeed } and { report.maxSpeed }</p>
+                    <div className="shutting-down">
+                        <p>turbine is shutting down</p>
                     </div>
-                    <div className="more-than-vmax">
-                        <p>more than { report.maxSpeed }</p>
-                    </div> 
-                    <h3 className="chart-legend-title">m/s</h3>
-                </div>
+                    <h3 className="chart-legend-title">MWh</h3>           
             </div>
-            </>
-        );
-    }
-    else{
-        return (<></>);
-    }
+            <div className="chart card bg-base rounded-box grid grow place-items-center">
+                    <div className='flex items-center justify-center gap-4 mt-5'>
+                        <button className='btn btn-soft btn-warning' onClick={() => changeDate(-1)}>Previous</button>
+                        <h2>{chosenDate.toDateString()}</h2>
+                        <button className='btn btn-soft btn-primary' onClick={() => changeDate(1)}>Next</button>
+                    </div>
+                <div className="div-size">
+                    <Line data={dateData} options={options} />
+                </div>
+                <div className="flex items-center justify-center gap-4">
+                    <button className='btn btn-active btn-primary' onClick={() => exportToCSV()}>CSV</button>
+                    <p>Here you can create CSV file with this data</p>
+                </div>         
+            </div>
+            <div className="chart-legend-wind-speed card bg-base rounded-box grid grow place-items-center">
+                <h3 className="chart-legend-title">WIND SPEED</h3>
+                <div className="less-than-vmin-wind-speed">
+                    <p>less than { report.minSpeed }</p>
+                </div>
+                <div className="between-vmin-and-vfull-wind-speed">
+                    <p>between { report.minSpeed } and { report.fullSpeed }</p>
+                </div>
+                <div className="between-vfull-and-vmax-wind-speed">
+                    <p>between { report.fullSpeed } and { report.maxSpeed }</p>
+                </div>
+                <div className="more-than-vmax">
+                    <p>more than { report.maxSpeed }</p>
+                </div> 
+                <h3 className="chart-legend-title">m/s</h3>
+            </div>
+        </div>
+        </>
+    );
 }
